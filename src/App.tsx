@@ -5,6 +5,7 @@ import { Container } from "./components/Container";
 import { Logo } from "./components/Logo";
 import { Menu } from "./components/Menu";
 import { CountDown } from "./components/CountDown";
+import { DefaultInput } from "./components/DefaultInput";
 
 function App() {
   return (
@@ -24,20 +25,15 @@ function App() {
       <Container>
         <form className="form" action="">
           <div className="formRow">
-            <label htmlFor="input">task</label>
-            <input id="input" type="text" />
+            <DefaultInput id="meuInput" labelText="Task" />
           </div>
 
           <div className="formRow">
-            <p>
-              Lorem ipsum dolor sit amet 
-            </p>
+            <p>Lorem ipsum dolor sit amet</p>
           </div>
 
           <div className="formRow">
-            <p>
-              Ciclos 
-            </p>
+            <p>Ciclos</p>
             <p>0 0 0 0 0 0 0 0</p>
           </div>
 
