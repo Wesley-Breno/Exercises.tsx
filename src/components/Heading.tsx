@@ -1,10 +1,12 @@
 import styles from './Heading.module.css'
 
-interface HeadingProps {
-    children: React.ReactNode;
-    attr1: number;
+type HeadingProps = {
+    children: React.ReactNode
 }
 
-export function Heading({ children, attr1 }: HeadingProps) {
-    return <h1 className={styles.cyan}>{children}{attr1}</h1>
+export function Heading({ children }: HeadingProps) {
+    return <h1 className={styles.heading}>
+        {children}
+    </h1>
 }
+ 
