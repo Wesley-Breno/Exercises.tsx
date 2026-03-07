@@ -5,8 +5,6 @@ import './styles/global.css'
 
 
 function App() {
-  console.log('Hello world')
-
   return (
     <>
       <Heading attr1={123}>Hello world</Heading>
