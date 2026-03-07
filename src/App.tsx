@@ -1,22 +1,42 @@
-import { Heading } from './components/Heading'
-
-import './styles/theme.css'
-import './styles/global.css'
-import { TimerIcon } from 'lucide-react';
-
+import "./styles/theme.css";
+import "./styles/global.css";
 
 function App() {
   return (
     <>
-      <Heading>
-        Hello world
-        <button>
-          <TimerIcon />
-        </button>
-      </Heading>
-      <p> Lorem ipsum dolor sit amet consectetur adipisicing elit. Labore, molestias. Reiciendis, rerum vero voluptates veniam, praesentium nemo autem tenetur et saepe delectus impedit alias placeat neque ex ratione, assumenda sint?</p>
+      <div className="container">
+        <div className="content">
+          <section>
+            LOGO
+          </section>
+        </div>
+      </div>
+
+      <div className="container">
+        <div className="content">
+          <section>
+            MENU
+          </section>
+        </div>
+      </div>
+
+      <div className="container">
+        <div className="content">
+          <section>
+            FORM
+          </section>
+        </div>
+      </div>
+
+      <div className="container">
+        <div className="content">
+          <section>
+            FOOTER
+          </section>
+        </div>
+      </div>
     </>
-  )
+  );
 }
 
 export default App;
