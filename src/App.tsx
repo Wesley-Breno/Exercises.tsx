@@ -25,7 +25,7 @@ function App() {
       <Container>
         <form className="form" action="">
           <div className="formRow">
-            <DefaultInput id="meuInput" labelText="Task" />
+            <DefaultInput id="meuInput" labelText="Task" placeholder="Digite algo..."/>
           </div>
 
           <div className="formRow">

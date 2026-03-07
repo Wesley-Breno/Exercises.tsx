@@ -14,7 +14,7 @@ export function DefaultInput({
   return (
     <>
       <label htmlFor={id}>{labelText}</label>
-      <input id={id} type={type} className={styles.defaultInput} {...props} />
+      <input id={id} type={type} className={styles.input} {...props} />
     </>
   );
 }
