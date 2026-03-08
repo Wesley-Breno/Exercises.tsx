@@ -1,12 +1,19 @@
-import { HistoryIcon, HouseIcon, SettingsIcon, SunIcon } from "lucide-react";
+import { HistoryIcon, HouseIcon, MoonIcon, SettingsIcon, SunIcon } from "lucide-react";
 import styles from "./styles.module.css";
 import { useEffect, useState } from "react";
 
 type AvailableThemes = "light" | "dark";
 
 export function Menu() {
-  const [theme, setTheme] = useState<AvailableThemes>("dark");
+  const [theme, setTheme] = useState<AvailableThemes>(() => {
+    const storedTheme = localStorage.getItem("theme") as AvailableThemes || 'dark';
+    return storedTheme; // Retorna o tema armazenado ou "dark" como padrão
+  });
 
+  const nextThemeIcon = {
+    dark: <SunIcon />,
+    light: <MoonIcon />
+  }
 
   function handleThemeChange( // Funcao para o click do botão de alternar tema
     event: React.MouseEvent<HTMLAnchorElement, MouseEvent>
@@ -21,6 +28,7 @@ export function Menu() {
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("theme", theme);
   }, [theme]);  // É chamado toda vez que o valor de "theme" for alterado; Perceba que informamos o 'theme' como dependência do useEffect, para que ele seja executado toda vez que o tema for alterado
 
   return (
@@ -56,7 +64,7 @@ export function Menu() {
         title="Alternar tema"
         onClick={handleThemeChange}
       >
-        <SunIcon />
+        {nextThemeIcon[theme]}
       </a>
     </nav>
   );
