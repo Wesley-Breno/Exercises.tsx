@@ -10,6 +10,7 @@ export function Menu() {
     return storedTheme; // Retorna o tema armazenado ou "dark" como padrão
   });
 
+  // Mapeamento dos ícones para cada tema
   const nextThemeIcon = {
     dark: <SunIcon />,
     light: <MoonIcon />
