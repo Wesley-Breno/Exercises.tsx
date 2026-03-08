@@ -9,15 +9,15 @@ type HomeProps = {
   setState: React.Dispatch<React.SetStateAction<TaskStateModel>>;
 };
 
-export function Home({ state, setState }: HomeProps) {
+export function Home(props: HomeProps) {
   return (
     <MainTemplate>
       <Container>
-        <CountDown />
+        <CountDown {...props} />
       </Container>
 
       <Container>
-        <MainForm />
+        <MainForm {...props} />
       </Container>
     </MainTemplate>
   );
