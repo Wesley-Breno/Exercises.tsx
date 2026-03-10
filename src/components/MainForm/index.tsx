@@ -2,12 +2,15 @@ import { PlayCircleIcon } from "lucide-react";
 import { Cycles } from "../Cycles";
 import { DefaultButton } from "../DefaultButton";
 import { DefaultInput } from "../DefaultInput";
+import { useState } from "react";
 
 export function MainForm() {
+  const [taskName, setTaskName] = useState('');
 
   function handleCreateNewTask(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    console.log("Deu certo");
+    
+    console.log("Deu certo", taskName);
   }
 
   return (
@@ -18,6 +21,8 @@ export function MainForm() {
           id="meuInput"
           type="text"
           placeholder="Digite algo"
+          value={taskName}
+          onChange={e => {setTaskName(e.target.value)}}
         />
       </div>
 
