@@ -1,15 +1,15 @@
-import "./styles/theme.css";
-import "./styles/global.css";
+import { Home } from './pages/Home';
 
-import { Home } from "./pages/Home";
-import { useState } from "react";
-import type { TaskStateModel } from "./models/TaskStateModel";
-import { TaskContext } from "./components/contexts/TaskContext";
+import './styles/theme.css';
+import './styles/global.css';
+import { useState } from 'react';
+import type { TaskStateModel } from './models/TaskStateModel';
+import { TaskContextProvider } from '../src/components/contexts/TaskContext';
 
 const initialState: TaskStateModel = {
   tasks: [],
   secondsRemaining: 0,
-  formattedSecondsRemaining: "00:00",
+  formattedSecondsRemaining: '00:00',
   activeTask: null,
   currentCycle: 0,
   config: {
@@ -19,14 +19,12 @@ const initialState: TaskStateModel = {
   },
 };
 
-function App() {
+export function App() {
   const [state, setState] = useState(initialState);
 
   return (
-    <TaskContext.Provider value={{ state, setState }}>
+    <TaskContextProvider>
       <Home />
-    </TaskContext.Provider>
+    </TaskContextProvider>
   );
 }
-
-export default App;
