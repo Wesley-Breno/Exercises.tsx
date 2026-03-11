@@ -37,11 +37,11 @@ export function MainForm() {
       interruptdDate: null,
       duration: state.config[nextCycleType],
       type: nextCycleType,
-    }
+    };
 
     const secondsRemaining = newTask.duration * 60;
 
-    setState(prevState => {
+    setState((prevState) => {
       return {
         ...prevState,
         config: { ...prevState.config },
@@ -50,8 +50,8 @@ export function MainForm() {
         secondsRemaining, // Conferir
         formattedSecondsRemaining: formatSecondsToMinutes(secondsRemaining), // Conferir
         tasks: [...prevState.tasks, newTask],
-      }
-    })
+      };
+    });
   }
 
   return (
@@ -70,9 +70,11 @@ export function MainForm() {
         <p>Próximo intervalo é de 25min</p>
       </div>
 
-      <div className="formRow">
-        <Cycles />
-      </div>
+      {state.currentCycle > 0 && (
+        <div className="formRow">
+          <Cycles />
+        </div>
+      )}
 
       <div className="formRow">
         <DefaultButton icon={<PlayCircleIcon />} />
