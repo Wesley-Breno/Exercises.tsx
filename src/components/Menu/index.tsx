@@ -1,6 +1,7 @@
 import { HistoryIcon, HouseIcon, MoonIcon, SettingsIcon, SunIcon } from "lucide-react";
 import styles from "./styles.module.css";
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 
 type AvailableThemes = "light" | "dark";
 
@@ -34,14 +35,14 @@ export function Menu() {
 
   return (
     <nav className={styles.menu}>
-      <a
-        href="#"
+      <Link
+        to="/"
         className={styles.menuLink}
         aria-label="Ir para a home"
         title="Ir para a home"
       >
         <HouseIcon />
-      </a>
+      </Link>
       <a
         href="#"
         className={styles.menuLink}
